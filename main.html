@@ -3,9 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Driver.js — Lightweight, no-dependency, vanilla JavaScript engine to drive user's focus across the page</title>
 
-  <!-- driver.js CSS (CDN) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css"/>
   <style>
     body{margin:0;font-family:sans-serif;background:#f8fafc;color:#0b1220;}
@@ -44,7 +42,6 @@
     </div>
   </main>
 
-  <!-- driver.js JS (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.js.iife.js"></script>
   <script>
     (function(){
@@ -54,7 +51,6 @@
         return;
       }
 
-      // create tour
       const driverObj = driverFactory({
         showProgress: true,
         allowClose: true,
@@ -90,7 +86,6 @@
               title: '➡️ Get Started',
               description: 'Example of highlighting a link.',
               position: 'bottom',
-              // ✅ "Don't show again" button
               sideButtons: [
                 {
                   text: "❌ Don't show again",
@@ -105,12 +100,12 @@
         ]
       });
 
-      // start on button click
+
       document.getElementById('start-tour')?.addEventListener('click', () => {
         driverObj.drive();
       });
 
-      // single highlight
+
       document.getElementById('btn-get-started')?.addEventListener('click', () => {
         driverObj.highlight({
           element: '#feature-3',
@@ -121,7 +116,6 @@
         });
       });
 
-      // auto-start if no flag in localStorage
       if (!localStorage.getItem("skipTour")) {
         setTimeout(() => driverObj.drive(), 1000);
       }
